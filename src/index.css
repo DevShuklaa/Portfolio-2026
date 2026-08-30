@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Syne', 'Outfit', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  --font-hand: 'Caveat', cursive;
+
+  --color-paper-bg: #dedad3;
+  --color-paper-card: #e8e5de;
+  --color-paper-dark: #e8e3d5;
+  --color-paper-border: #d3ccbc;
+  
+  --color-teal-primary: #133e3e;
+  --color-teal-dark: #0b2929;
+  --color-teal-medium: #1b5353;
+  --color-teal-light: #287171;
+  --color-teal-subtle: #ebf2f2;
+
+  --color-orange-accent: #ea6c28;
+  --color-orange-light: #f38243;
+  --color-orange-dark: #cf5513;
+  --color-orange-subtle: #fdf3ec;
+
+  --color-ink: #182226;
+  --color-ink-muted: #4a5c60;
+}
+
+@layer base {
+  * {
+    border-color: #133e3e;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper-bg);
+    color: var(--color-teal-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  /* Custom selection */
+  ::selection {
+    background-color: #ea6c28;
+    color: #ffffff;
+  }
+}
+
+/* Paper Grain Texture */
+.paper-texture {
+  background-image: radial-gradient(#133e3e 0.5px, transparent 0.5px), radial-gradient(#133e3e 0.5px, #dedad3 0.5px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  opacity: 0.035;
+  pointer-events: none;
+}
+
+/* Handcrafted Sketchbook & Comic Styles */
+.hand-shadow {
+  box-shadow: 6px 6px 0px #133e3e;
+}
+
+.hand-shadow-lg {
+  box-shadow: 10px 10px 0px #133e3e;
+}
+
+.hand-shadow-sm {
+  box-shadow: 4px 4px 0px #133e3e;
+}
+
+.hand-shadow-orange {
+  box-shadow: 6px 6px 0px #ea6c28;
+}
+
+.hand-shadow-double {
+  box-shadow: 8px 8px 0px #133e3e, 14px 14px 0px rgba(19, 62, 62, 0.2);
+}
+
+.hand-border {
+  border: 3px solid #133e3e;
+}
+
+.hand-border-thick {
+  border: 4px solid #133e3e;
+}
+
+.hand-border-subtle {
+  border: 2px solid #133e3e;
+}
+
+/* Speech Bubble Tail Shapes */
+.speech-bubble {
+  position: relative;
+  background: #e8e5de;
+  border: 4px solid #133e3e;
+  border-radius: 42px 42px 42px 8px;
+  box-shadow: 12px 12px 0px #133e3e, 18px 18px 0px rgba(19, 62, 62, 0.15);
+}
+
+.speech-tail {
+  position: absolute;
+  bottom: -28px;
+  left: 60px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 28px 24px 0 0;
+  border-color: #133e3e transparent transparent transparent;
+}
+
+.speech-tail-inner {
+  position: absolute;
+  bottom: -21px;
+  left: 64px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 22px 18px 0 0;
+  border-color: #e8e5de transparent transparent transparent;
+  z-index: 2;
+}
+
+/* Hanging Board Physics Keyframes */
+@keyframes swing-gentle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(1.2deg);
+  }
+  75% {
+    transform: rotate(-1.2deg);
+  }
+}
+
+@keyframes swing-hover {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+  30% {
+    transform: rotate(2.5deg) translateY(-8px);
+  }
+  70% {
+    transform: rotate(-1.8deg) translateY(-8px);
+  }
+  100% {
+    transform: rotate(0.8deg) translateY(-6px);
+  }
+}
+
+@keyframes float-subtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes wave-hand {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(14deg);
+  }
+  40% {
+    transform: rotate(-8deg);
+  }
+  60% {
+    transform: rotate(12deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+
+.animate-swing-hover:hover {
+  animation: swing-hover 1.8s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+
+.animate-float {
+  animation: float-subtle 4s ease-in-out infinite;
+}
+
+.animate-wave {
+  animation: wave-hand 2.2s ease-in-out infinite;
+  transform-origin: bottom right;
+}
+
+/* Hanging string lines */
+.hanging-string {
+  position: absolute;
+  width: 2px;
+  background-color: #133e3e;
+  top: -60px;
+  height: 60px;
+}
+
+/* Custom Screw / Rivet Detail */
+.screw-rivet {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background-color: #dedad3;
+  border: 2px solid #133e3e;
+  position: relative;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.25);
+}
+
+.screw-rivet::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 2px;
+  width: 6px;
+  height: 2px;
+  background-color: #133e3e;
+  transform: rotate(45deg);
+}
+
+/* Tape sticker effect */
+.washi-tape {
+  background: rgba(234, 108, 40, 0.4);
+  backdrop-filter: blur(1px);
+  border-left: 2px dashed rgba(19, 62, 62, 0.4);
+  border-right: 2px dashed rgba(19, 62, 62, 0.4);
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================
+   Fade In Animation (used in modals, forms)
+   ========================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* ==========================================
+   Scroll Reveal Animation
+   ========================================== */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ==========================================
+   Custom Cursor — hide system cursor everywhere
+   ========================================== */
+body.custom-cursor-active,
+body.custom-cursor-active * {
+  cursor: none !important;
+}
+
+
+/* ==========================================
+   Print Styles for On-the-Spot Resume PDF
+   ========================================== */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  header, footer, .paper-texture, .custom-cursor-active {
+    display: none !important;
+  }
+  .animate-fadeIn {
+    animation: none !important;
+  }
+}
+
